@@ -1,0 +1,202 @@
+import random 
+
+def mostrar_menu(): 
+    print("\n" + "="*50)
+    print("Operaciones Varias")
+    print("="*50)
+    print("1) Sumatoria de dos Matrices")
+    print("2) La transpuesta de una matriz")
+    print("3) Multiplicación de dos Matrices")
+    print("4) Encontrar un numero en la matriz")
+    print("5) Contador de palabras en una oración")
+    print("6) Realizar un orden de una cadena")
+    print("7) Encontrar subcadena")
+    print("8) Verificar palíndromo")
+    print("9) Salir")
+    print("="*50)
+
+def crear_matriz(filas, columnas):
+    print("\n¿Cómo quiere que sea su matriz?")
+    print("1. Ingresar datos")
+    print("2. Datos aleatorios")
+    
+    opcion = input("Escoja opción (1 o 2): ")
+    
+    matriz = []
+    for i in range(filas):
+        fila = []
+        for j in range(columnas):
+            if opcion == "1": 
+                valor = int(input(f"Elemento [{i}][{j}]: "))
+            else: 
+                valor = random.randint(1, 100)
+            fila.append(valor)
+        matriz.append(fila)
+    
+    return matriz
+
+def mostrar_matriz(matriz, nombre="Matriz"):
+    print(f"\n{nombre}:")
+    for fila in matriz:
+        print(fila)
+
+def suma_matrices():
+    print("\nSumatoria de dos Matrices")
+    filas = int(input("Filas: "))
+    columnas = int(input("Columnas: "))
+    
+    print("\nMatriz 1:")
+    matriz1 = crear_matriz(filas, columnas)
+    print("\nMatriz 2:")
+    matriz2 = crear_matriz(filas, columnas)
+    
+    resultado = []
+    for i in range(filas):
+        fila_resultado = []
+        for j in range(columnas):
+            suma = matriz1[i][j] + matriz2[i][j]
+            fila_resultado.append(suma)
+        resultado.append(fila_resultado)
+    
+    mostrar_matriz(matriz1, "Matriz 1")
+    mostrar_matriz(matriz2, "Matriz 2")
+    mostrar_matriz(resultado, "Resultado")
+
+def transpuesta_matriz():
+    print("\nLa transpuesta de una matriz")
+    filas = int(input("Filas: "))
+    columnas = int(input("Columnas: "))
+    
+    matriz = crear_matriz(filas, columnas)
+    mostrar_matriz(matriz, "Matriz original")
+    
+    transpuesta = []
+    for j in range(columnas):
+        fila_transpuesta = []
+        for i in range(filas):
+            fila_transpuesta.append(matriz[i][j])
+        transpuesta.append(fila_transpuesta)
+    
+    mostrar_matriz(transpuesta, "Matriz transpuesta")
+
+def multiplicacion_matrices():
+    print("\nMultiplicacion de dos matrices")
+    filas_a = int(input("Filas de matriz A: "))
+    columnas_a = int(input("Columnas de matriz A: "))
+    filas_b = columnas_a
+    columnas_b = int(input("Columnas de matriz B: "))
+    
+    print("\nMatriz A:")
+    matrizA = crear_matriz(filas_a, columnas_a)
+    print("\nMatriz B:")
+    matrizB = crear_matriz(filas_b, columnas_b)
+    
+    resultado = []
+    for i in range(filas_a):
+        fila_resultado = []
+        for j in range(columnas_b):
+            suma = 0
+            for k in range(columnas_a):
+                suma += matrizA[i][k] * matrizB[k][j]
+            fila_resultado.append(suma)
+        resultado.append(fila_resultado)
+    
+    mostrar_matriz(matrizA, "Matriz A")
+    mostrar_matriz(matrizB, "Matriz B")
+    mostrar_matriz(resultado, "Resultado A x B")
+
+def encontrar_numeromatriz():
+    print("\nEncontrar un numero en la matriz")
+    filas = int(input("Filas: "))
+    columnas = int(input("Columnas: "))
+    
+    matriz = crear_matriz(filas, columnas)
+    mostrar_matriz(matriz, "Matriz")
+    
+    numero = int(input("Número a buscar: "))
+    
+    encontrado = False
+    for i in range(filas):
+        for j in range(columnas):
+            if matriz[i][j] == numero:
+                print(f"Encontrado en posición [{i}][{j}]")
+                encontrado = True
+    
+    if not encontrado:
+        print("Número no encontrado")
+
+def contar_palabras():
+    print("\nContador de palabras en una oración")
+    frase = input("Ingrese la oración que desea: ")
+    
+    palabras = frase.split()
+    cantidad = len(palabras)
+    
+    print(f"Su oración contiene {cantidad} palabras")
+    print("Palabras encontradas:", palabras)
+
+def ordenar_cadena():
+    print("\nRealizar un orden de una cadena")
+    cadena = input("Ingrese una cadena: ")
+    
+    caracteres_ordenados = sorted(cadena)
+    cadena_ordenada = ''.join(caracteres_ordenados)
+    
+    print(f"Cadena original: {cadena}")
+    print(f"Cadena ordenada: {cadena_ordenada}")
+
+def encontrar_subcadena():
+    print("\nEncontrar subcadena")
+    cadena = input("Cadena principal: ")
+    subcadena = input("Subcadena a buscar: ")
+    
+    if subcadena in cadena:
+        print("La subcadena SÍ está presente")
+    else:
+        print("La subcadena NO está presente")
+
+def verificar_palindromo():
+    print("\nVERIFICAR PALÍNDROMO")
+    texto = input("Ingrese un texto: ")
+    
+    # Limpiar el texto (minúsculas y sin espacios)
+    texto_limpio = texto.lower().replace(" ", "")
+    
+    if texto_limpio == texto_limpio[::-1]:
+        print("SÍ es un palíndromo")
+    else:
+        print("NO es un palíndromo")
+
+def main():
+    print("Bienvenid@ a operaciones varias")
+    
+    while True:
+        mostrar_menu()
+        opcion = input("Seleccione una opción (1-9): ")
+        
+        if opcion == "1":
+            suma_matrices()
+        elif opcion == "2":
+            transpuesta_matriz()
+        elif opcion == "3":
+            multiplicacion_matrices()
+        elif opcion == "4":
+            encontrar_numeromatriz()  
+        elif opcion == "5":
+            contar_palabras()
+        elif opcion == "6":
+            ordenar_cadena()
+        elif opcion == "7":
+            encontrar_subcadena()
+        elif opcion == "8":
+            verificar_palindromo()
+        elif opcion == "9":
+            print("¡Gracias por usar el programa, te dare una paleta!")
+            break
+        else:
+            print("Opción no válida")
+        
+        input("\nPresione Enter para continuar...")
+
+if __name__ == "__main__":
+    main()
